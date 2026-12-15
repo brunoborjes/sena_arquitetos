@@ -1,0 +1,822 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Acervo &amp; Curadoria | Sena Arquitetos Associados</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <style>
+      :root {
+        --bg-linen: #f6f3ee;
+        --bg-stone: #ece6dd;
+        --bg-card: #fcfaf7;
+        --ink-primary: #1c1917;
+        --ink-secondary: #57514b;
+        --ink-muted: #8a8178;
+        --accent-bronze: #8c6d53;
+        --accent-bronze-dark: #6f543e;
+        --border-hairline: rgba(28, 25, 23, 0.14);
+        --border-focus: #8c6d53;
+        --danger: #9f2d2d;
+        --success: #2c6e49;
+        --font-serif: "Cormorant Garamond", Georgia, serif;
+        --font-sans:
+          "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: var(--font-sans);
+        background-color: var(--bg-linen);
+        background-image:
+          radial-gradient(
+            circle at 12% 18%,
+            rgba(140, 109, 83, 0.08),
+            transparent 42%
+          ),
+          radial-gradient(
+            circle at 88% 82%,
+            rgba(28, 25, 23, 0.05),
+            transparent 45%
+          );
+        color: var(--ink-primary);
+        -webkit-font-smoothing: antialiased;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 36px 20px 64px;
+      }
+
+      /* Cabeçalho Editorial Superior */
+      .studio-topbar {
+        width: 100%;
+        max-width: 1040px;
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        padding-bottom: 18px;
+        margin-bottom: 36px;
+        border-bottom: 1px solid var(--border-hairline);
+      }
+
+      .studio-brand {
+        font-family: var(--font-serif);
+        font-size: 1.55rem;
+        font-weight: 500;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--ink-primary);
+        text-decoration: none;
+      }
+
+      .studio-brand span {
+        display: block;
+        font-family: var(--font-sans);
+        font-size: 0.65rem;
+        font-weight: 500;
+        letter-spacing: 0.24em;
+        color: var(--accent-bronze);
+        margin-top: 2px;
+      }
+
+      .back-site-link {
+        font-size: 0.78rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--ink-secondary);
+        text-decoration: none;
+        transition: color 0.25s ease;
+      }
+
+      .back-site-link:hover {
+        color: var(--accent-bronze);
+      }
+
+      /* Tela de Login */
+      .login-shell {
+        width: 100%;
+        max-width: 440px;
+        margin-top: 4vh;
+        background: var(--bg-card);
+        border: 1px solid var(--border-hairline);
+        padding: 48px 40px;
+        position: relative;
+      }
+
+      .login-shell::before {
+        content: "";
+        position: absolute;
+        top: 8px;
+        left: 8px;
+        right: 8px;
+        bottom: 8px;
+        border: 1px solid rgba(140, 109, 83, 0.18);
+        pointer-events: none;
+      }
+
+      /* Layout Principal do Painel */
+      .atelier-grid {
+        width: 100%;
+        max-width: 1040px;
+        display: grid;
+        grid-template-columns: 1.05fr 0.95fr;
+        gap: 36px;
+        align-items: start;
+      }
+
+      .panel-card {
+        background: var(--bg-card);
+        border: 1px solid var(--border-hairline);
+        padding: 36px 34px;
+        position: relative;
+      }
+
+      .eyebrow {
+        display: block;
+        font-size: 0.68rem;
+        font-weight: 600;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: var(--accent-bronze);
+        margin-bottom: 8px;
+      }
+
+      h2 {
+        margin: 0 0 24px;
+        font-family: var(--font-serif);
+        font-size: 2rem;
+        font-weight: 400;
+        line-height: 1.15;
+        color: var(--ink-primary);
+      }
+
+      .header-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 16px;
+        margin-bottom: 24px;
+        padding-bottom: 18px;
+        border-bottom: 1px solid var(--border-hairline);
+      }
+
+      .header-row h2 {
+        margin: 0;
+      }
+
+      /* Campos de Formulário Estilo Prancheta Editorial */
+      .field-group {
+        margin-bottom: 20px;
+      }
+
+      .field-label {
+        display: block;
+        font-size: 0.7rem;
+        font-weight: 600;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--ink-secondary);
+        margin-bottom: 6px;
+      }
+
+      input[type="text"],
+      input[type="email"],
+      input[type="password"],
+      select,
+      textarea {
+        width: 100%;
+        padding: 12px 14px;
+        background: rgba(255, 255, 255, 0.65);
+        border: 1px solid var(--border-hairline);
+        border-radius: 0;
+        color: var(--ink-primary);
+        font-family: var(--font-sans);
+        font-size: 0.92rem;
+        transition:
+          border-color 0.25s ease,
+          background-color 0.25s ease;
+      }
+
+      input:focus,
+      select:focus,
+      textarea:focus {
+        outline: none;
+        border-color: var(--border-focus);
+        background: #ffffff;
+      }
+
+      textarea {
+        resize: vertical;
+        min-height: 104px;
+        line-height: 1.6;
+      }
+
+      /* Área de Upload Artística */
+      .upload-dropzone {
+        position: relative;
+        border: 1px dashed rgba(140, 109, 83, 0.55);
+        background: var(--bg-linen);
+        padding: 20px 16px;
+        text-align: center;
+        transition:
+          border-color 0.25s ease,
+          background-color 0.25s ease;
+      }
+
+      .upload-dropzone:hover {
+        border-color: var(--accent-bronze);
+        background: #f1ece3;
+      }
+
+      .upload-dropzone input[type="file"] {
+        width: 100%;
+        font-size: 0.85rem;
+        color: var(--ink-secondary);
+        cursor: pointer;
+      }
+
+      .upload-dropzone input[type="file"]::file-selector-button {
+        background: var(--ink-primary);
+        color: var(--bg-linen);
+        border: none;
+        padding: 9px 16px;
+        margin-right: 14px;
+        font-family: var(--font-sans);
+        font-size: 0.72rem;
+        font-weight: 500;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        cursor: pointer;
+        transition: background-color 0.25s ease;
+      }
+
+      .upload-dropzone input[type="file"]::file-selector-button:hover {
+        background: var(--accent-bronze);
+      }
+
+      .regra {
+        font-size: 0.76rem;
+        line-height: 1.5;
+        color: var(--ink-muted);
+        margin: 8px 0 22px;
+      }
+
+      /* Botões */
+      .btn-primary {
+        width: 100%;
+        padding: 15px 24px;
+        background: var(--ink-primary);
+        color: var(--bg-linen);
+        border: 1px solid var(--ink-primary);
+        border-radius: 0;
+        font-family: var(--font-sans);
+        font-size: 0.76rem;
+        font-weight: 500;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        cursor: pointer;
+        transition:
+          background-color 0.3s ease,
+          border-color 0.3s ease;
+      }
+
+      .btn-primary:hover:not(:disabled) {
+        background: var(--accent-bronze);
+        border-color: var(--accent-bronze);
+      }
+
+      .btn-primary:disabled {
+        opacity: 0.55;
+        cursor: not-allowed;
+      }
+
+      .btn-ghost {
+        background: transparent;
+        color: var(--ink-secondary);
+        border: 1px solid var(--border-hairline);
+        padding: 8px 14px;
+        font-family: var(--font-sans);
+        font-size: 0.68rem;
+        font-weight: 600;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        cursor: pointer;
+        transition: all 0.25s ease;
+      }
+
+      .btn-ghost:hover {
+        border-color: var(--ink-primary);
+        color: var(--ink-primary);
+      }
+
+      /* Feedbacks */
+      .hidden {
+        display: none !important;
+      }
+
+      #status-msg:not(:empty),
+      #login-erro:not(:empty) {
+        padding: 12px 14px;
+        margin-bottom: 20px;
+        font-size: 0.84rem;
+        line-height: 1.45;
+        border-left: 2px solid var(--accent-bronze);
+        background: var(--bg-linen);
+      }
+
+      .erro {
+        color: var(--danger) !important;
+        border-left-color: var(--danger) !important;
+        background: rgba(159, 45, 45, 0.06) !important;
+      }
+
+      .sucesso {
+        color: var(--success) !important;
+        border-left-color: var(--success) !important;
+        background: rgba(44, 110, 73, 0.07) !important;
+      }
+
+      /* Lista Curatorial de Obras Publicadas */
+      .lista-projetos {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        max-height: 640px;
+        overflow-y: auto;
+        padding-right: 4px;
+      }
+
+      .item-projeto {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        padding: 12px;
+        border: 1px solid var(--border-hairline);
+        background: var(--bg-linen);
+        transition:
+          border-color 0.25s ease,
+          transform 0.25s ease;
+      }
+
+      .item-projeto:hover {
+        border-color: rgba(140, 109, 83, 0.55);
+      }
+
+      .item-info {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        min-width: 0;
+      }
+
+      .item-thumb {
+        width: 74px;
+        height: 52px;
+        object-fit: cover;
+        background: var(--bg-stone);
+        border: 1px solid var(--border-hairline);
+        flex-shrink: 0;
+      }
+
+      .item-texto {
+        min-width: 0;
+      }
+
+      .item-titulo {
+        font-family: var(--font-serif);
+        font-size: 1.22rem;
+        font-weight: 500;
+        color: var(--ink-primary);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        margin-bottom: 2px;
+      }
+
+      .item-meta {
+        font-size: 0.72rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--ink-muted);
+      }
+
+      .btn-excluir {
+        background: transparent;
+        color: var(--danger);
+        border: 1px solid rgba(159, 45, 45, 0.35);
+        padding: 7px 12px;
+        font-family: var(--font-sans);
+        font-size: 0.68rem;
+        font-weight: 600;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        cursor: pointer;
+        flex-shrink: 0;
+        transition: all 0.25s ease;
+      }
+
+      .btn-excluir:hover {
+        background: var(--danger);
+        border-color: var(--danger);
+        color: #ffffff;
+      }
+
+      .vazio {
+        font-family: var(--font-serif);
+        font-style: italic;
+        font-size: 1.1rem;
+        color: var(--ink-muted);
+        padding: 24px 0;
+        text-align: center;
+        border: 1px dashed var(--border-hairline);
+      }
+
+      @media (max-width: 860px) {
+        .atelier-grid {
+          grid-template-columns: 1fr;
+          gap: 24px;
+        }
+        .panel-card,
+        .login-shell {
+          padding: 28px 22px;
+        }
+        .studio-topbar {
+          flex-direction: column;
+          gap: 10px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="studio-topbar">
+      <a href="index.html" class="studio-brand">
+        Sena Arquitetos
+        <span>Curadoria &amp; Gestão de Acervo</span>
+      </a>
+      <a href="index.html" class="back-site-link">&larr; Voltar ao Portfólio</a>
+    </header>
+
+    <!-- TELA DE LOGIN -->
+    <div id="login-box" class="login-shell">
+      <span class="eyebrow">Acesso Restrito</span>
+      <h2>Ateliê Digital</h2>
+      <p id="login-erro" class="erro"></p>
+
+      <div class="field-group">
+        <label class="field-label" for="email">E-mail Autorizado</label>
+        <input
+          type="email"
+          id="email"
+          placeholder="equipe@senaarquitetos.com.br"
+          required
+        />
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="senha">Senha de Acesso</label>
+        <input type="password" id="senha" placeholder="••••••••" required />
+      </div>
+
+      <button id="btn-login" class="btn-primary">Entrar no Acervo</button>
+    </div>
+
+    <!-- PAINEL DE UPLOAD E GERENCIAMENTO -->
+    <main id="painel-box" class="atelier-grid hidden">
+      <!-- COLUNA ESQUERDA: NOVA OBRA -->
+      <section class="panel-card">
+        <div class="header-row">
+          <div>
+            <span class="eyebrow">Catalogação</span>
+            <h2>Publicar Nova Obra</h2>
+          </div>
+          <button id="btn-sair" class="btn-ghost">Encerrar Sessão</button>
+        </div>
+
+        <p id="status-msg"></p>
+
+        <form id="form-projeto">
+          <div class="field-group">
+            <label class="field-label" for="titulo">Título da Obra</label>
+            <input
+              type="text"
+              id="titulo"
+              placeholder="Ex: Casa Horizonte"
+              maxlength="45"
+              required
+            />
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="localizacao">Localização</label>
+            <input
+              type="text"
+              id="localizacao"
+              placeholder="Ex: Juiz de Fora, MG"
+              maxlength="35"
+              required
+            />
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="categoria">Tipologia</label>
+            <select id="categoria" required>
+              <option value="Residencial">Residencial</option>
+              <option value="Comercial">Comercial</option>
+              <option value="Interiores">Interiores</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="descricao"
+              >Memorial &amp; Conceito</label
+            >
+            <textarea
+              id="descricao"
+              placeholder="Descreva a intenção arquitetônica, materiais e diálogo com a paisagem..."
+              maxlength="600"
+              required
+            ></textarea>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="arquivo"
+              >Fotografia Principal ou Vídeo</label
+            >
+            <div class="upload-dropzone">
+              <input
+                type="file"
+                id="arquivo"
+                accept="image/jpeg,image/png,image/webp,video/mp4"
+                required
+              />
+            </div>
+            <p class="regra">
+              Formatos: JPG, PNG ou WEBP (mín. 800px de largura, até 5MB) ou MP4
+              (até 30MB). Enquadramento ajustado automaticamente à galeria.
+            </p>
+          </div>
+
+          <button type="submit" id="btn-enviar" class="btn-primary">
+            Publicar na Exposição
+          </button>
+        </form>
+      </section>
+
+      <!-- COLUNA DIREITA: OBRAS PUBLICADAS -->
+      <section class="panel-card">
+        <div class="header-row">
+          <div>
+            <span class="eyebrow">Acervo Dinâmico</span>
+            <h2>Obras Publicadas</h2>
+          </div>
+        </div>
+
+        <div id="lista-projetos" class="lista-projetos">
+          <p class="vazio">Carregando obras do acervo...</p>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      const SUPABASE_URL = "https://ndzwmtmsuzwbpdgghrio.supabase.co";
+      const SUPABASE_KEY = "sb_publishable_8DQ6EkosZfE7TNy1B6E21A_2NEld9vf";
+      const CLOUDINARY_CLOUD = "mhl48rg2";
+      const CLOUDINARY_PRESET = "sena_preset";
+
+      const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+      const loginBox = document.getElementById("login-box");
+      const painelBox = document.getElementById("painel-box");
+      const statusMsg = document.getElementById("status-msg");
+      const listaProjetosEl = document.getElementById("lista-projetos");
+
+      async function checarSessao() {
+        const {
+          data: { session },
+        } = await supabaseClient.auth.getSession();
+        if (session) {
+          loginBox.classList.add("hidden");
+          painelBox.classList.remove("hidden");
+          carregarListaProjetos();
+        } else {
+          loginBox.classList.remove("hidden");
+          painelBox.classList.add("hidden");
+        }
+      }
+      checarSessao();
+
+      document
+        .getElementById("btn-login")
+        .addEventListener("click", async () => {
+          const email = document.getElementById("email").value;
+          const password = document.getElementById("senha").value;
+          const { error } = await supabaseClient.auth.signInWithPassword({
+            email,
+            password,
+          });
+          if (error) {
+            document.getElementById("login-erro").textContent =
+              "Credenciais inválidas.";
+          } else {
+            checarSessao();
+          }
+        });
+
+      document
+        .getElementById("btn-sair")
+        .addEventListener("click", async () => {
+          await supabaseClient.auth.signOut();
+          checarSessao();
+        });
+
+      async function carregarListaProjetos() {
+        listaProjetosEl.innerHTML =
+          '<p class="vazio">Carregando obras do acervo...</p>';
+
+        const { data, error } = await supabaseClient
+          .from("projetos")
+          .select("id, titulo, localizacao, categoria, midia_url, tipo_midia")
+          .order("created_at", { ascending: false });
+
+        if (error) {
+          listaProjetosEl.innerHTML = `<p class="erro">Erro ao carregar lista: ${error.message}</p>`;
+          return;
+        }
+
+        if (!data || data.length === 0) {
+          listaProjetosEl.innerHTML =
+            '<p class="vazio">Nenhuma obra cadastrada no acervo dinâmico.</p>';
+          return;
+        }
+
+        listaProjetosEl.innerHTML = data
+          .map((proj) => {
+            const thumb =
+              proj.tipo_midia === "video"
+                ? `<video src="${proj.midia_url}" class="item-thumb" muted></video>`
+                : `<img src="${proj.midia_url}" alt="${proj.titulo}" class="item-thumb" />`;
+
+            return `
+              <div class="item-projeto" id="item-${proj.id}">
+                <div class="item-info">
+                  ${thumb}
+                  <div class="item-texto">
+                    <div class="item-titulo">${proj.titulo}</div>
+                    <div class="item-meta">${proj.categoria} &bull; ${proj.localizacao}</div>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  class="btn-excluir"
+                  onclick="excluirProjeto('${proj.id}', '${proj.titulo.replace(/'/g, "\\'")}')"
+                >
+                  Remover
+                </button>
+              </div>
+            `;
+          })
+          .join("");
+      }
+
+      window.excluirProjeto = async function (id, titulo) {
+        const confirmar = confirm(
+          `Deseja remover a obra "${titulo}" da exposição?`,
+        );
+        if (!confirmar) return;
+
+        statusMsg.className = "";
+        statusMsg.textContent = `Removendo "${titulo}" do acervo...`;
+
+        const { error } = await supabaseClient
+          .from("projetos")
+          .delete()
+          .eq("id", id);
+
+        if (error) {
+          statusMsg.className = "erro";
+          statusMsg.textContent = `Erro ao excluir: ${error.message}`;
+          return;
+        }
+
+        statusMsg.className = "sucesso";
+        statusMsg.textContent = `Obra "${titulo}" removida com sucesso.`;
+        carregarListaProjetos();
+      };
+
+      function validarDimensoesImagem(file) {
+        return new Promise((resolve, reject) => {
+          const img = new Image();
+          img.onload = () => {
+            URL.revokeObjectURL(img.src);
+            if (img.width < 800) {
+              reject(
+                "A imagem precisa ter no mínimo 800px de largura para preservar o padrão da galeria.",
+              );
+            } else {
+              resolve();
+            }
+          };
+          img.onerror = () => reject("Arquivo de imagem inválido.");
+          img.src = URL.createObjectURL(file);
+        });
+      }
+
+      document
+        .getElementById("form-projeto")
+        .addEventListener("submit", async (e) => {
+          e.preventDefault();
+          const btn = document.getElementById("btn-enviar");
+          const file = document.getElementById("arquivo").files[0];
+          statusMsg.className = "";
+          statusMsg.textContent = "Validando dimensões e formato...";
+          btn.disabled = true;
+
+          try {
+            const isVideo = file.type === "video/mp4";
+            const maxBytes = isVideo ? 30 * 1024 * 1024 : 5 * 1024 * 1024;
+
+            if (file.size > maxBytes) {
+              throw new Error(
+                `Arquivo excede o limite permitido (${isVideo ? "30MB" : "5MB"}).`,
+              );
+            }
+
+            if (!isVideo) {
+              await validarDimensoesImagem(file);
+            }
+
+            statusMsg.textContent = "Otimizando mídia para exposição...";
+
+            const formData = new FormData();
+            formData.append("file", file);
+            formData.append("upload_preset", CLOUDINARY_PRESET);
+
+            const endpoint = isVideo ? "video" : "image";
+            const resCloud = await fetch(
+              `https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD}/${endpoint}/upload`,
+              {
+                method: "POST",
+                body: formData,
+              },
+            );
+            const dataCloud = await resCloud.json();
+            if (!resCloud.ok || !dataCloud.secure_url) {
+              throw new Error(
+                `Erro Cloudinary: ${dataCloud.error?.message || "Falha ao subir mídia."}`,
+              );
+            }
+
+            let urlFinal = dataCloud.secure_url;
+            if (!isVideo) {
+              urlFinal = urlFinal.replace(
+                "/upload/",
+                "/upload/c_fill,g_auto,w_1200,h_800,f_auto,q_auto/",
+              );
+            }
+
+            const { error: dbError } = await supabaseClient
+              .from("projetos")
+              .insert([
+                {
+                  titulo: document.getElementById("titulo").value.trim(),
+                  localizacao: document
+                    .getElementById("localizacao")
+                    .value.trim(),
+                  categoria: document.getElementById("categoria").value,
+                  descricao: document.getElementById("descricao").value.trim(),
+                  midia_url: urlFinal,
+                  tipo_midia: isVideo ? "video" : "imagem",
+                },
+              ]);
+
+            if (dbError) {
+              throw new Error(`Erro Supabase: ${dbError.message}`);
+            }
+
+            statusMsg.className = "sucesso";
+            statusMsg.textContent = "Obra catalogada e publicada no portfólio.";
+            document.getElementById("form-projeto").reset();
+            carregarListaProjetos();
+          } catch (err) {
+            console.error(err);
+            statusMsg.className = "erro";
+            statusMsg.textContent = err.message || "Erro ao publicar.";
+          } finally {
+            btn.disabled = false;
+          }
+        });
+    </script>
+  </body>
+</html>

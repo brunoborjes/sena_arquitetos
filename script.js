@@ -711,14 +711,9 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // 11. Tema Claro / Escuro (Persistente)
-  const themeIcon = themeToggle ? themeToggle.querySelector(".theme-icon") : null;
-
   function applyTheme(theme) {
     document.documentElement.setAttribute("data-theme", theme);
     localStorage.setItem("sena_theme", theme);
-    if (themeIcon) {
-      themeIcon.textContent = theme === "dark" ? "☀" : "☾";
-    }
     if (themeToggle) {
       themeToggle.setAttribute(
         "aria-label",

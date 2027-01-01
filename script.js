@@ -1,6 +1,6 @@
 /**
  * SENA ARQUITETOS ASSOCIADOS
- * Experiência Interativa de Galeria, Acervo de Obras e Atendimento
+ * Experiência Interativa de Galeria, Acervo Dinâmico, Tema & Idioma (PT/EN)
  */
 
 // 1. CONFIGURAÇÃO DO SUPABASE
@@ -148,16 +148,155 @@ let PROJECTS_DATA = [...STATIC_PROJECTS_DATA];
 
 const STUDIO_LOCATIONS = {
   divinopolis: {
-    address:
-      "Divinópolis, Minas Gerais — Atendimento presencial mediante agendamento e consultoria remota para todo o Brasil.",
+    pt: "Divinópolis, Minas Gerais — Atendimento presencial mediante agendamento e consultoria remota para todo o Brasil.",
+    en: "Divinópolis, Minas Gerais — In-person consultations by appointment and remote consulting across Brazil.",
     mapUrl:
       "https://www.openstreetmap.org/export/embed.html?bbox=-44.915%2C-20.165%2C-44.865%2C-20.125&layer=mapnik",
   },
   jf: {
-    address:
-      "Juiz de Fora, Minas Gerais — Atendimento presencial mediante agendamento e projetos em âmbito nacional.",
+    pt: "Juiz de Fora, Minas Gerais — Atendimento presencial mediante agendamento e projetos em âmbito nacional.",
+    en: "Juiz de Fora, Minas Gerais — In-person consultations by appointment and nationwide architectural projects.",
     mapUrl:
       "https://www.openstreetmap.org/export/embed.html?bbox=-43.375%2C-21.785%2C-43.325%2C-21.745&layer=mapnik",
+  },
+};
+
+const TRANSLATIONS = {
+  pt: {
+    skip_link: "Pular para as obras",
+    nav_works: "Obras",
+    nav_studio: "O Escritório",
+    nav_services: "Serviços",
+    nav_recognition: "Reconhecimento",
+    nav_contact: "Contato",
+    hero_eyebrow: "Divinópolis — Juiz de Fora — Brasil",
+    hero_title:
+      "Três décadas esculpindo<br /><em>luz, matéria e permanência.</em>",
+    hero_caption:
+      "Arquitetura autoral entre o silêncio da forma e a vitalidade de quem habita.",
+    hero_scroll: "Iniciar percurso",
+    sec1_eyebrow: "Essência",
+    sec1_quote:
+      "Acreditamos em uma arquitetura silenciosa, onde a pedra natural, a madeira e a luz da tarde constroem abrigos que envelhecem com dignidade e significado.",
+    sec2_eyebrow: "Acervo Selecionado",
+    sec2_title: "Obras & Projetos",
+    filter_all: "Todas",
+    filter_res: "Residencial",
+    filter_com: "Comercial & Construtoras",
+    sec3_eyebrow: "O Escritório",
+    sec3_title: "Tradição mineira e olhar contemporâneo.",
+    sec3_lead:
+      "Fundado pela arquiteta Miriam Sena há mais de 30 anos, o Sena Arquitetos Associados une rigor técnico, sensibilidade material e atendimento próximo em projetos residenciais, comerciais e de interiores em todo o país.",
+    role_founder: "Arquiteta Fundadora",
+    role_arch: "Arquiteta(o)",
+    role_team: "Gestão & Arquitetura",
+    sec4_eyebrow: "Disciplinas",
+    sec4_title: "Escopo de Atuação",
+    srv1_title: "Viabilidade de Terreno",
+    srv1_desc:
+      "Estudos técnicos e de potencial construtivo voltados a investidores, construtoras e incorporadoras.",
+    srv2_title: "Escolha do Terreno",
+    srv2_desc:
+      "Consultoria arquitetônica prévia avaliando insolação, topografia, ventilação e enquadramento urbano.",
+    srv3_title: "Projeto Arquitetônico Executivo",
+    srv3_desc:
+      "Detalhamento completo de planta, volumetria, materiais e compatibilização construtiva para execução precisa.",
+    srv4_title: "Projeto Legal",
+    srv4_desc:
+      "Aprovação e adequação técnica junto a prefeituras, órgãos competentes e vigilância sanitária.",
+    srv5_title: "Design de Interiores",
+    srv5_desc:
+      "Marcenaria autoral, iluminação cênica, curadoria de mobiliário e revestimentos naturais.",
+    srv6_title: "Acompanhamento de Obra",
+    srv6_desc:
+      "Visitas técnicas e direção estética garantindo fidelidade absoluta ao projeto durante a construção.",
+    sec5_eyebrow: "Trajetória",
+    sec5_title: "Reconhecimento & Publicações",
+    rec1_title: "Anuário de Arquitetura Mineira — Destaque Residencial",
+    rec2_title: "Mostra Casa & Contemporaneidade",
+    rec3_title: "Homenagem 30 Anos de Contribuição à Arquitetura Regional",
+    sec6_eyebrow: "Atendimento",
+    sec6_title: "Inicie uma conversa.",
+    addr_div: STUDIO_LOCATIONS.divinopolis.pt,
+    form_name: "Nome",
+    form_email: "E-mail",
+    form_msg: "Sobre o seu projeto",
+    form_submit: "Enviar mensagem",
+    form_wa: "Continuar no WhatsApp",
+    footer_note:
+      "Sena Arquitetos Associados — Mais de 30 anos de arquitetura e design de interiores.",
+    footer_loc: "Divinópolis • Juiz de Fora • Atuação Nacional",
+    footer_copy: "© 2026 Todos os direitos reservados.",
+    footer_admin: "Área do Ateliê",
+    btn_lang: "EN",
+  },
+  en: {
+    skip_link: "Skip to works",
+    nav_works: "Works",
+    nav_studio: "The Studio",
+    nav_services: "Services",
+    nav_recognition: "Recognition",
+    nav_contact: "Contact",
+    hero_eyebrow: "Divinópolis — Juiz de Fora — Brazil",
+    hero_title:
+      "Three decades sculpting<br /><em>light, matter, and permanence.</em>",
+    hero_caption:
+      "Signature architecture between the silence of form and the vitality of those who inhabit it.",
+    hero_scroll: "Begin the journey",
+    sec1_eyebrow: "Essence",
+    sec1_quote:
+      "We believe in quiet architecture, where natural stone, timber, and afternoon light shape shelters that age with dignity and meaning.",
+    sec2_eyebrow: "Selected Archive",
+    sec2_title: "Works & Projects",
+    filter_all: "All",
+    filter_res: "Residential",
+    filter_com: "Commercial & Developers",
+    sec3_eyebrow: "The Studio",
+    sec3_title: "Mineiro heritage with a contemporary gaze.",
+    sec3_lead:
+      "Founded by architect Miriam Sena over 30 years ago, Sena Arquitetos Associados combines technical rigor, material sensitivity, and close collaboration across residential, commercial, and interior projects nationwide.",
+    role_founder: "Founding Architect",
+    role_arch: "Architect",
+    role_team: "Management & Architecture",
+    sec4_eyebrow: "Disciplines",
+    sec4_title: "Scope of Work",
+    srv1_title: "Land Feasibility",
+    srv1_desc:
+      "Technical and zoning studies tailored for investors, builders, and real estate developers.",
+    srv2_title: "Site Selection",
+    srv2_desc:
+      "Pre-purchase architectural consulting evaluating sunlight, topography, ventilation, and urban context.",
+    srv3_title: "Executive Architectural Design",
+    srv3_desc:
+      "Complete floor plans, massing, materials, and technical coordination for precise construction.",
+    srv4_title: "Legal Approval Design",
+    srv4_desc:
+      "Technical compliance and permitting before city halls, regulatory bodies, and health authorities.",
+    srv5_title: "Interior Design",
+    srv5_desc:
+      "Bespoke millwork, architectural lighting, furniture curation, and natural finishes.",
+    srv6_title: "Construction Supervision",
+    srv6_desc:
+      "Site visits and aesthetic direction ensuring absolute fidelity to the design throughout the build.",
+    sec5_eyebrow: "History",
+    sec5_title: "Recognition & Publications",
+    rec1_title: "Minas Gerais Architecture Yearbook — Residential Highlight",
+    rec2_title: "Casa & Contemporaneidade Exhibition",
+    rec3_title: "30-Year Tribute to Regional Architecture",
+    sec6_eyebrow: "Inquiries",
+    sec6_title: "Start a conversation.",
+    addr_div: STUDIO_LOCATIONS.divinopolis.en,
+    form_name: "Name",
+    form_email: "Email",
+    form_msg: "About your project",
+    form_submit: "Send message",
+    form_wa: "Continue on WhatsApp",
+    footer_note:
+      "Sena Arquitetos Associados — Over 30 years of architecture and interior design.",
+    footer_loc: "Divinópolis • Juiz de Fora • Nationwide",
+    footer_copy: "© 2026 All rights reserved.",
+    footer_admin: "Studio Area",
+    btn_lang: "PT",
   },
 };
 
@@ -169,10 +308,13 @@ document.addEventListener("DOMContentLoaded", () => {
   const filterBtns = document.querySelectorAll(".filter-btn");
   const exhibitionView = document.getElementById("exhibitionView");
   const projectDetailView = document.getElementById("projectDetailView");
+  const themeToggle = document.getElementById("themeToggle");
+  const langToggle = document.getElementById("langToggle");
 
   let activeFilter = "all";
+  let activeCity = "divinopolis";
 
-  // Helper para renderizar imagem ou vídeo respeitando o padrão visual
+  // Helper para renderizar imagem ou vídeo
   function renderMediaElement(mediaType, src, alt, loading = "lazy") {
     if (mediaType === "video") {
       return `<video src="${src}" muted loop playsinline preload="metadata" onmouseover="this.play()" onmouseout="this.pause()" style="width:100%; height:100%; object-fit:cover; display:block;"></video>`;
@@ -213,7 +355,7 @@ document.addEventListener("DOMContentLoaded", () => {
     attachProjectListeners();
   }
 
-  // 2. Abrir Página Individual da Obra (Galeria Dedicada)
+  // 2. Abrir Página Individual da Obra
   function openProjectDetail(projectId) {
     const index = PROJECTS_DATA.findIndex((p) => p.id === projectId);
     if (index === -1) return;
@@ -262,7 +404,8 @@ document.addEventListener("DOMContentLoaded", () => {
       <section class="detail-sequence container" aria-label="Sequência fotográfica da obra">
         ${project.gallery
           .map((item) => {
-            const isVideo = item.type === "video" || project.mediaType === "video";
+            const isVideo =
+              item.type === "video" || project.mediaType === "video";
             return `
           <figure class="detail-photo-frame reveal-step" ${!isVideo ? `data-zoom-src="${item.src}" data-zoom-caption="${project.title} — ${item.caption}"` : ""}>
             ${
@@ -305,9 +448,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     document
       .getElementById("backToGalleryBtn")
-      .addEventListener("click", () => {
-        closeProjectDetail("obras");
-      });
+      .addEventListener("click", () => closeProjectDetail("obras"));
 
     projectDetailView.querySelectorAll("[data-nav-project]").forEach((btn) => {
       btn.addEventListener("click", () =>
@@ -350,7 +491,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // 3. Filtros de Categoria
+  // 3. Filtros
   filterBtns.forEach((btn) => {
     btn.addEventListener("click", () => {
       filterBtns.forEach((b) => {
@@ -363,7 +504,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // 4. Navegação do Cabeçalho e Drawer Mobile
+  // 4. Drawer Mobile
   document
     .querySelectorAll(".nav-link, .mobile-link, .brand")
     .forEach((link) => {
@@ -387,7 +528,6 @@ document.addEventListener("DOMContentLoaded", () => {
       typeof forceState === "boolean"
         ? forceState
         : !mobileDrawer.classList.contains("open");
-
     mobileDrawer.classList.toggle("open", isOpen);
     menuToggle.setAttribute("aria-expanded", String(isOpen));
     mobileDrawer.setAttribute("aria-hidden", String(!isOpen));
@@ -396,13 +536,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
   menuToggle.addEventListener("click", () => toggleMobileMenu());
 
-  // 5. Cabeçalho Adaptativo ao Scroll
+  // 5. Cabeçalho ao Scroll
   function updateHeaderOnScroll() {
-    if (!projectDetailView.hidden) {
-      siteHeader.classList.add("scrolled");
-      return;
-    }
-    if (window.scrollY > 60) {
+    if (!projectDetailView.hidden || window.scrollY > 60) {
       siteHeader.classList.add("scrolled");
     } else {
       siteHeader.classList.remove("scrolled");
@@ -410,7 +546,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
   window.addEventListener("scroll", updateHeaderOnScroll, { passive: true });
 
-  // 6. Ritmo de Galeria (IntersectionObserver)
+  // 6. Reveal
   function observeReveals() {
     const elements = document.querySelectorAll(".reveal-step:not(.is-visible)");
     const observer = new IntersectionObserver(
@@ -424,11 +560,10 @@ document.addEventListener("DOMContentLoaded", () => {
       },
       { threshold: 0.12, rootMargin: "0px 0px -40px 0px" },
     );
-
     elements.forEach((el) => observer.observe(el));
   }
 
-  // 7. Lightbox / Zoom Interativo
+  // 7. Lightbox
   const lightboxModal = document.getElementById("lightboxModal");
   const lightboxImg = document.getElementById("lightboxImg");
   const lightboxCaption = document.getElementById("lightboxCaption");
@@ -457,7 +592,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (e.key === "Escape" && !lightboxModal.hidden) closeLightbox();
   });
 
-  // 8. Alternador de Sedes (Divinópolis / Juiz de Fora)
+  // 8. Sedes
   const studioTabs = document.querySelectorAll(".studio-tab");
   const studioAddress = document.getElementById("studioAddress");
   const studioMap = document.getElementById("studioMap");
@@ -470,16 +605,18 @@ document.addEventListener("DOMContentLoaded", () => {
       });
       tab.classList.add("active");
       tab.setAttribute("aria-selected", "true");
+      activeCity = tab.dataset.city;
 
-      const data = STUDIO_LOCATIONS[tab.dataset.city];
+      const lang = localStorage.getItem("sena_lang") || "pt";
+      const data = STUDIO_LOCATIONS[activeCity];
       if (data) {
-        studioAddress.textContent = data.address;
+        studioAddress.textContent = data[lang] || data.pt;
         studioMap.src = data.mapUrl;
       }
     });
   });
 
-  // 9. Formulário Editorial & Integração Direta WhatsApp Business
+  // 9. Formulário & WhatsApp
   const contactForm = document.getElementById("contactForm");
   const sendWhatsappBtn = document.getElementById("sendWhatsappBtn");
   const formFeedback = document.getElementById("formFeedback");
@@ -512,7 +649,7 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
     formFeedback.textContent =
-      'Mensagem registrada com sucesso. Nossa equipe retornará em breve — ou, se preferir, clique em "Continuar no WhatsApp".';
+      'Mensagem registrada com sucesso. Nossa equipe retornará em breve — ou clique em "Continuar no WhatsApp".';
     contactForm.reset();
   });
 
@@ -536,7 +673,6 @@ document.addEventListener("DOMContentLoaded", () => {
         .toLowerCase()
         .normalize("NFD")
         .replace(/[\u0300-\u036f]/g, "");
-
       const filtroSlug = catNormalizada.includes("comercial")
         ? "comercial"
         : "residencial";
@@ -570,18 +706,87 @@ document.addEventListener("DOMContentLoaded", () => {
     renderPortfolio(activeFilter);
 
     if (window.location.hash.startsWith("#obra/")) {
-      const initialId = window.location.hash.replace("#obra/", "");
-      openProjectDetail(initialId);
+      openProjectDetail(window.location.hash.replace("#obra/", ""));
     }
   }
 
-  // Inicialização & Roteamento por Hash
+  // 11. Tema Claro / Escuro (Persistente)
+  const themeIcon = themeToggle ? themeToggle.querySelector(".theme-icon") : null;
+
+  function applyTheme(theme) {
+    document.documentElement.setAttribute("data-theme", theme);
+    localStorage.setItem("sena_theme", theme);
+    if (themeIcon) {
+      themeIcon.textContent = theme === "dark" ? "☀" : "☾";
+    }
+    if (themeToggle) {
+      themeToggle.setAttribute(
+        "aria-label",
+        theme === "dark" ? "Ativar tema claro" : "Ativar tema escuro",
+      );
+    }
+  }
+
+  const savedTheme =
+    localStorage.getItem("sena_theme") ||
+    (window.matchMedia("(prefers-color-scheme: dark)").matches
+      ? "dark"
+      : "light");
+  applyTheme(savedTheme);
+
+  if (themeToggle) {
+    themeToggle.addEventListener("click", () => {
+      const current = document.documentElement.getAttribute("data-theme");
+      applyTheme(current === "dark" ? "light" : "dark");
+    });
+  }
+
+  // 12. Idioma PT / EN (Persistente)
+  function applyLanguage(lang) {
+    const dict = TRANSLATIONS[lang] || TRANSLATIONS.pt;
+    document.documentElement.setAttribute(
+      "lang",
+      lang === "en" ? "en" : "pt-BR",
+    );
+    localStorage.setItem("sena_lang", lang);
+
+    document.querySelectorAll("[data-i18n]").forEach((el) => {
+      const key = el.getAttribute("data-i18n");
+      if (dict[key]) el.innerHTML = dict[key];
+    });
+
+    const locData = STUDIO_LOCATIONS[activeCity];
+    if (locData && studioAddress) {
+      studioAddress.textContent = locData[lang] || locData.pt;
+    }
+
+    if (langToggle) {
+      langToggle.textContent = dict.btn_lang;
+      langToggle.setAttribute(
+        "aria-label",
+        lang === "en"
+          ? "Mudar idioma para Português"
+          : "Switch language to English",
+      );
+    }
+  }
+
+  const savedLang = localStorage.getItem("sena_lang") || "pt";
+  applyLanguage(savedLang);
+
+  if (langToggle) {
+    langToggle.addEventListener("click", () => {
+      const current = localStorage.getItem("sena_lang") || "pt";
+      applyLanguage(current === "pt" ? "en" : "pt");
+    });
+  }
+
+  // Inicialização
   renderPortfolio("all");
   updateHeaderOnScroll();
   carregarNovosProjetos();
 
   if (window.location.hash.startsWith("#obra/")) {
-    const initialId = window.location.hash.replace("#obra/", "");
-    openProjectDetail(initialId);
+    openProjectDetail(window.location.hash.replace("#obra/", ""));
   }
 });
